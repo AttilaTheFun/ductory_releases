@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#162621">
+  <title>Ductory · Factory workshop</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./foundry.css">
+</head>
+<body>
+  <div id="loader" class="loader">
+    <div class="load-art" aria-hidden="true"></div>
+    <div class="load-card">
+      <img class="brand-mark" src="./assets/ductory-mark.webp" alt="">
+      <h1>Ductory</h1><p>Connect your machines and ship the first order.</p>
+      <div class="start-line"><span class="status-light"></span><span id="load-status" role="status">Opening the workshop…</span></div>
+      <div class="load-actions"><button class="quiet" data-sound>Music off</button><button class="quiet" id="retry" hidden>Try again</button></div>
+    </div>
+  </div>
+  <main id="app" hidden>
+    <header class="masthead">
+      <div class="brand-nav"><div class="wordmark"><img class="brand-mark" src="./assets/ductory-mark.webp" alt="">Ductory</div>
+        <nav class="play-switch" aria-label="Game mode"><button id="play-story" aria-pressed="true">Story</button><button id="play-free" aria-pressed="false">Free Play</button></nav>
+      </div>
+      <div id="view-switch" hidden class="view-switch" role="group" aria-label="Workshop view">
+        <button id="view-factory" data-view="factory" aria-pressed="true"><i class="factory-mark" aria-hidden="true"></i>Factory</button>
+        <button id="view-hybrid" data-view="hybrid" aria-pressed="false"><i class="hybrid-mark" aria-hidden="true"></i>Hybrid</button>
+        <button id="view-lean" data-view="lean" aria-pressed="false"><i class="editor-mark" aria-hidden="true"></i>Lean</button>
+      </div>
+      <div class="top-actions"><button id="blueprints" class="header-btn">Blueprints <span id="blueprint-count">0</span></button><button class="header-btn" data-sound>Music off</button></div>
+    </header>
+    <div class="shell">
+      <section class="levelbar" aria-labelledby="level-title">
+        <div><div class="level-kicker" id="level-number">STORY WORKSHOP</div><h1 id="level-title">Swap the pair</h1><p id="level-description"></p></div>
+        <div class="levelnav"><button id="previous-free" class="quiet" hidden>Switch Free Play factory</button><button id="prev" aria-label="Previous order">←</button><button id="level-page" title="Open order ledger" aria-label="Open order ledger">01 / 24</button><button id="next" aria-label="Next order">→</button></div>
+      </section>
+      <div id="workspace-notice" role="status" hidden></div>
+      <section id="delivery" class="delivery" hidden aria-labelledby="delivery-title">
+        <div><h2 id="delivery-title"></h2><p id="delivery-info"></p></div>
+        <div class="delivery-actions"><button id="reveal" class="text-button">Explain</button><button id="open-free" class="quiet">Open in Free Play</button><button id="continue" class="run">Next order →</button></div>
+      </section>
+      <div id="board-view">
+        <div id="manifest" class="manifest" aria-label="Packing list"></div>
+        <div class="workbench">
+          <aside class="inventory"><h2>Components</h2><p class="side-caption">Choose a machine, then place it on the floor.</p><div id="tools"></div>
+            <div class="inventory-bottom"><button id="remove" class="quiet">Remove machine</button></div>
+          </aside>
+          <section class="floor-frame" aria-label="Factory floor">
+            <div class="floor-head"><h2>Factory floor</h2><span class="mono" id="floor-status">ASSEMBLY</span></div>
+            <div class="floor-scroll"><div id="floor" class="floor"><canvas id="belts" aria-hidden="true"></canvas><div id="slots"></div><div id="machines"></div></div></div>
+            <div class="floor-foot"><p id="hint" role="status">Choose a component to start building.</p><button class="run" id="run">▶ &nbsp;Run factory</button></div>
+          </section>
+        </div>
+        <footer class="workshop-foot"><span id="floor-key"></span><button class="text-button" id="rewatch" hidden>Explain shipped order</button></footer>
+      </div>
+      <section id="import-view" hidden aria-label="Imported factory"><div id="import-graph"></div></section>
+      <section id="lean-view" hidden aria-label="Lean editor">
+        <div class="editor-workspace"><div class="editor-main"><div class="editor-head"><label for="source" id="filename">Workshop.lean</label><div class="theorem-picker" id="theorem-picker" hidden><label for="theorem-select">Theorem</label><select id="theorem-select"></select></div></div>
+        <textarea id="source" aria-label="Lean source code" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+        <div class="editor-bar"><div class="editor-links"><button class="quiet" id="copy">Copy Lean</button><button class="quiet" id="load-board" hidden>Load current factory</button><button class="quiet" id="download">Download .lean</button><a class="quiet" id="open-external" target="_blank" rel="noopener noreferrer">Open in Lean Web ↗</a></div><div class="editor-actions"><button class="quiet" id="set-goal" hidden>Set factory goal</button><button class="run" id="check-code" hidden>Check proof</button></div></div>
+        <div id="editor-result" class="editor-result" role="status"></div></div><aside id="manual" aria-label="Lean field manual"></aside></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="library"><div class="dialog-head"><div><div class="level-kicker">YOUR COLLECTION</div><h2>Blueprints</h2></div><button class="close" data-close aria-label="Close">×</button></div><div id="library-list"></div></dialog>
+  <dialog id="explanation" aria-labelledby="explain-title"><div class="dialog-head"><div><div class="level-kicker">SHIPPED BLUEPRINT</div><h2 id="explain-title"></h2></div><button class="close" data-close aria-label="Close explanation">×</button></div><div id="explain-content" class="dialog-content"></div></dialog>
+  <dialog id="orders" aria-labelledby="ledger-title"><div class="dialog-head"><div><div class="level-kicker">STORY WORKSHOP</div><h2 id="ledger-title">Order ledger</h2></div><button class="close" data-close aria-label="Close order ledger">×</button></div><div id="order-list" class="dialog-content"></div></dialog>
+  <dialog id="finale" aria-labelledby="finale-title"><div class="dialog-head"><div><div class="level-kicker">FINAL DISPATCH</div><h2 id="finale-title">Campaign complete</h2></div><button class="close" data-close aria-label="Close dispatch">×</button></div><div class="dialog-content"><p id="finale-summary"></p><div class="delivery-actions"><button id="finale-ledger" class="quiet">Revisit an order</button><button id="finale-free" class="run">Open in Free Play</button></div></div></dialog>
+  <dialog id="training" aria-labelledby="training-title"><div class="dialog-head"><div><div class="level-kicker" id="training-step">PRACTICE BENCH</div><h2 id="training-title">Lean practice</h2></div><button class="close" data-close aria-label="Close practice">×</button></div><div id="training-body" class="dialog-content"></div></dialog>
+  <noscript>Ductory needs JavaScript and WebAssembly to open the workshop.</noscript>
+  <script type="module" src="./start.js"></script>
+</body>
+</html>
